@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<title>VYRO Browser</title>
+
+<style>
+*{box-sizing:border-box}
+:root{--bg:#080b14;--panel:#111a2a;--border:#263650;--blue:#258cff;--text:#fff;--muted:#91a0b8}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding-bottom:100px}
+header{height:72px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{font-size:27px;font-weight:900;letter-spacing:5px;color:#55aaff}
+.status{font-size:11px;color:var(--muted)}
+main{max-width:950px;margin:auto;padding:24px 18px}
+.page{display:none}
+.page.active{display:block}
+h1{font-size:30px;margin:10px 0}
+h2{font-size:19px;margin:30px 0 15px}
+p{color:var(--muted);line-height:1.5}
+.search{display:flex;gap:8px;background:var(--panel);border:1px solid var(--border);padding:8px;border-radius:15px;margin:25px 0}
+.search input{flex:1;min-width:0;background:none;border:0;outline:none;color:white;padding:12px;font-size:15px}
+button,.action{cursor:pointer}
+.primary{background:var(--blue);color:white;border:0;padding:12px 20px;border-radius:11px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:18px;color:white;text-decoration:none;display:block;min-width:0}
+.card:hover{border-color:var(--blue)}
+.card .emoji{font-size:28px;display:block;margin-bottom:12px}
+.card strong{font-size:14px}
+.card small{display:block;color:var(--muted);margin-top:7px;line-height:1.4}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;margin:15px 0}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.item:last-child{border:0}
+.item a{color:#72b4ff;text-decoration:none}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#101725;border-top:1px solid #31415b;display:grid;grid-template-columns:repeat(6,1fr);padding:10px 3px calc(10px + env(safe-area-inset-bottom))}
+.nav-btn{background:transparent;border:0;color:#8998af;font-size:10px;padding:8px 1px;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.nav-btn span{font-size:20px}
+.nav-btn.active{color:#55aaff}
+.nav-btn.active span{filter:drop-shadow(0 0 7px #258cff)}
+.zone-label{color:#55aaff;font-size:11px;letter-spacing:3px;font-weight:bold}
+input,textarea{font-family:inherit}
+.field{width:100%;background:#080e1b;border:1px solid var(--border);border-radius:10px;padding:13px;color:white;margin:8px 0}
+textarea.field{min-height:100px;resize:vertical}
+body.light{--bg:#eef3fa;--panel:#fff;--border:#d1dbea;--text:#101827;--muted:#5d6c80; color:var(--text)}
+body.light .search input,body.light .field{color:#101827}
+body.light .bottom-nav{background:#fff}
+@media(max-width:480px){
+ main{padding:20px 13px}
+ .grid{gap:8px}
+ .card{padding:13px 9px}
+ .card strong{font-size:12px}
+ .nav-btn{font-size:9px}
+ .nav-btn span{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">VYRO</div>
+  <div class="status">BROWSER • V2.0</div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="zone-label">YOUR DIGITAL WORLD</div>
+  <h1>Explore Without Limits.</h1>
+  <p>Welcome to the new VYRO experience.</p>
+
+  <form class="search" id="searchForm">
+    <input id="searchInput" placeholder="Search or enter a website..." required>
+    <button class="primary">GO</button>
+  </form>
+
+  <h2>QUICK ACCESS</h2>
+  <div class="grid">
+    <a class="card" href="https://youtube.com"><span class="emoji">▶️</span><strong>YouTube</strong></a>
+    <a class="card" href="https://tiktok.com"><span class="emoji">🎵</span><strong>TikTok</strong></a>
+    <a class="card" href="https://instagram.com"><span class="emoji">📸</span><strong>Instagram</strong></a>
+    <a class="card" href="https://discord.com"><span class="emoji">🎮</span><strong>Discord</strong></a>
+    <a class="card" href="https://reddit.com"><span class="emoji">👽</span><strong>Reddit</strong></a>
+    <a class="card" href="https://twitch.tv"><span class="emoji">🟣</span><strong>Twitch</strong></a>
+  </div>
+
+  <h2>VYRO ZONES</h2>
+  <div class="panel">
+    <p>Six destinations. One browser. Your digital world starts here.</p>
+    <button class="primary" onclick="showPage('movie')">Explore Zones →</button>
+  </div>
+</section>
+
+<!-- MOVIE ZONE -->
+<section id="movie" class="page">
+  <div class="zone-label">ENTERTAINMENT</div>
+  <h1>🎬 Movie Zone</h1>
+  <p>Your entertainment destination.</p>
+  <div class="grid">
+    <a class="card" href="https://www.netflix.com"><span class="emoji">🎞️</span><strong>Netflix</strong><small>Movies and series</small></a>
+    <a class="card" href="https://www.disneyplus.com"><span class="emoji">🏰</span><strong>Disney+</strong><small>Entertainment</small></a>
+    <a class="card" href="https://www.max.com"><span class="emoji">🎥</span><strong>Max</strong><small>Movies and shows</small></a>
+    <a class="card" href="https://www.hulu.com"><span class="emoji">📺</span><strong>Hulu</strong><small>TV and movies</small></a>
+    <a class="card" href="https://www.youtube.com"><span class="emoji">▶️</span><strong>YouTube</strong><small>Video entertainment</small></a>
+    <a class="card" href="https://www.tubi.tv"><span class="emoji">🍿</span><strong>Tubi</strong><small>Free streaming options</small></a>
+  </div>
+</section>
+
+<!-- CHEAT ZONE -->
+<section id="cheat" class="page">
+  <div class="zone-label">GAMING STRATEGY</div>
+  <h1>🎯 Cheat Zone</h1>
+  <p>Tips, strategies, guides, and gaming resources.</p>
+  <div class="panel">
+    <h2>Game Guides</h2>
+    <div class="item"><strong>Fortnite</strong><a href="https://www.fortnite.com">Explore →</a></div>
+    <div class="item"><strong>Roblox</strong><a href="https://www.roblox.com">Explore →</a></div>
+    <div class="item"><strong>Minecraft</strong><a href="https://www.minecraft.net">Explore →</a></div>
+    <div class="item"><strong>PlayStation</strong><a href="https://www.playstation.com">Explore →</a></div>
+  </div>
+  <div class="panel">
+    <h2>Strategy Center</h2>
+    <p>Discover legitimate gameplay tips, walkthroughs, settings guides, and tutorials.</p>
+  </div>
+</section>
+
+<!-- EFFECTS ZONE -->
+<section id="effects" class="page">
+  <div class="zone-label">AUDIO CENTER</div>
+  <h1>🔊 Effects Zone</h1>
+  <p>Your sound effects control center.</p>
+  <div class="grid">
+    <button class="card" onclick="sound(440)"><span class="emoji">🔔</span><strong>Bell</strong></button>
+    <button class="card" onclick="sound(660)"><span class="emoji">⚡</span><strong>Electric</strong></button>
+    <button class="card" onclick="sound(220)"><span class="emoji">🥁</span><strong>Bass</strong></button>
+    <button class="card" onclick="sound(880)"><span class="emoji">✨</span><strong>Digital</strong></button>
+    <button class="card" onclick="sound(330)"><span class="emoji">🎮</span><strong>Game</strong></button>
+    <button class="card" onclick="stopSound()"><span class="emoji">⏹️</span><strong>Stop</strong></button>
+  </div>
+  <div class="panel">
+    <p>These are original synthesized sound effects. More soundboard categories can be added later.</p>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="page">
+  <div class="zone-label">PERSONALIZATION</div>
+  <h1>⚙️ Settings</h1>
+  <div class="panel">
+    <div class="item"><strong>Light / Dark Theme</strong><button class="primary" onclick="toggleTheme()">Switch Theme</button></div>
+    <div class="item"><strong>Browser Version</strong><span>2.0</span></div>
+    <div class="item"><strong>Browser Name</strong><span>VYRO</span></div>
+  </div>
+  <div class="panel">
+    <h2>About VYRO</h2>
+    <p>VYRO is a browser interface developed for the VYRO project.</p>
+    <p>Built with HTML, CSS and JavaScript.</p>
+  </div>
+</section>
+
+<!-- AI ZONE -->
+<section id="ai" class="page">
+  <div class="zone-label">INTELLIGENCE CENTER</div>
+  <h1>✨ AI Zone</h1>
+  <p>Your future AI assistant destination.</p>
+  <div class="panel">
+    <h2>AI Workspace</h2>
+    <textarea class="field" id="aiPrompt" placeholder="Write your question or idea..."></textarea>
+    <button class="primary" onclick="prepareAI()">Prepare Prompt</button>
+    <p id="aiMessage">Your prompt will be ready to copy. An AI service connection is not configured yet.</p>
+  </div>
+</section>
+
+<!-- GAME ZONE -->
+<section id="game" class="page">
+  <div class="zone-label">GAMING CENTER</div>
+  <h1>🎮 Game Zone</h1>
+  <p>Your gaming launchpad.</p>
+  <div class="grid">
+    <a class="card" href="https://www.roblox.com"><span class="emoji">🟥</span><strong>Roblox</strong></a>
+    <a class="card" href="https://www.fortnite.com"><span class="emoji">🏆</span><strong>Fortnite</strong></a>
+    <a class="card" href="https://www.minecraft.net"><span class="emoji">⛏️</span><strong>Minecraft</strong></a>
+    <a class="card" href="https://store.playstation.com"><span class="emoji">🎮</span><strong>PlayStation</strong></a>
+    <a class="card" href="https://www.coolmathgames.com"><span class="emoji">🧩</span><strong>Puzzle Games</strong></a>
+    <a class="card" href="https://www.chess.com"><span class="emoji">♟️</span><strong>Chess</strong></a>
+  </div>
+</section>
+
+</main>
+
+<!-- FIXED BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
+  <button class="nav-btn" data-page="movie" onclick="showPage('movie')"><span>🎬</span>Movie</button>
+  <button class="nav-btn" data-page="cheat" onclick="showPage('cheat')"><span>🎯</span>Cheat</button>
+  <button class="nav-btn" data-page="effects" onclick="showPage('effects')"><span>🔊</span>Effects</button>
+  <button class="nav-btn" data-page="settings" onclick="showPage('settings')"><span>⚙️</span>Settings</button>
+  <button class="nav-btn" data-page="ai" onclick="showPage('ai')"><span>✨</span>AI / Game</button>
+</nav>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    b.classList.toggle('active',b.dataset.page===id);
+  });
+
+  window.scrollTo(0,0);
+}
+
+// Search
+document.getElementById('searchForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const q=document.getElementById('searchInput').value.trim();
+  if(!q)return;
+
+  const isUrl=/^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/.*)?$/i.test(q);
+  const url=isUrl
+    ? (q.startsWith('http')?q:'https://'+q)
+    : 'https://www.google.com/search?q='+encodeURIComponent(q);
+
+  window.location.href=url;
+});
+
+// Original synthesized audio
+let audioContext;
+let oscillator;
+function sound(frequency){
+  stopSound();
+  audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
+  oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  oscillator.frequency.value=frequency;
+  oscillator.type='sine';
+  gain.gain.value=0.12;
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime+0.25);
+  oscillator=null;
+}
+function stopSound(){
+  if(oscillator){
+    try{oscillator.stop()}catch(e){}
+    oscillator=null;
+  }
+}
+
+// Theme
+function toggleTheme(){
+  document.body.classList.toggle('light');
+}
+
+// AI prompt preparation
+function prepareAI(){
+  const prompt=document.getElementById('aiPrompt').value.trim();
+  const message=document.getElementById('aiMessage');
+  if(!prompt){
+    message.textContent='Enter a prompt first.';
+    return;
+  }
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(prompt)
+      .then(()=>message.textContent='Prompt copied! Connect an AI provider to enable responses.')
+      .catch(()=>message.textContent='Prompt ready. Your AI service connection is not configured.');
+  }else{
+    message.textContent='Prompt ready. Your AI service connection is not configured.';
+  }
+}
+</script>
+
+</body>
+</html>
